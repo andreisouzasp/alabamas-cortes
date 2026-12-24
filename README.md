@@ -2,6 +2,8 @@
 
 Landing page responsiva e moderna desenvolvida para a barbearia **Alabama's Cortes**, localizada no Jardim Morada do Sol, em Indaiatuba - SP. O projeto combina estética editorial clássica e contemporânea em **preto profundo**, **branco/off-white** e **dourado metálico**, com foco em conversão direta para agendamento via WhatsApp.
 
+🔗 **Demonstração ao Vivo:** [https://alabamascortes.vercel.app](https://alabamascortes.vercel.app)
+
 ---
 
 ## ✨ Funcionalidades
@@ -19,10 +21,10 @@ Landing page responsiva e moderna desenvolvida para a barbearia **Alabama's Cort
 
 | Serviço | Valor |
 | :--- | :---: |
-| **Cabelo** | R$ 45 |
-| **Barba** | R$ 15 |
+| **Cabelo** | R$ 40 |
+| **Barba** | R$ 35 |
 | **Sobrancelha** | R$ 10 |
-| **Pezinho** | R$ 10 |
+| **Pezinho** | R$ 15 |
 | **Bigode** | R$ 5 |
 | **Pigmentação** | R$ 20 |
 
@@ -35,6 +37,7 @@ Landing page responsiva e moderna desenvolvida para a barbearia **Alabama's Cort
 - **Tailwind CSS** (via CDN)
 - **JavaScript Vanilla (ES6+)** (`script.js` modularizado sem dependências externas)
 - **Google Fonts:** *Cormorant Garamond* (títulos) e *Plus Jakarta Sans* (textos e preços com `tabular-nums`)
+- **Hospedagem:** Vercel
 
 ---
 
@@ -62,25 +65,25 @@ alabamas-cortes/
 
 ---
 
-## 🚀 Como Executar e Publicar
+## 🚀 Como Executar Localmente
 
-### Rodar localmente
 1. Clone este repositório:
    ```bash
-   git clone [https://github.com/SEU-USUARIO/alabamas-cortes.git](https://github.com/SEU-USUARIO/alabamas-cortes.git)
+   git clone [https://github.com/andreisouzasp/alabamascortes.git](https://github.com/andreisouzasp/alabamascortes.git)
    ```
 2. Acesse a pasta do projeto e abra o arquivo `index.html` diretamente no navegador (ou utilize a extensão **Live Server** no VS Code).
-
-### Publicar gratuitamente no GitHub Pages
-1. Suba os arquivos (`index.html`, `styles.css`, `script.js`, `README.md` e a pasta `assets/`) para o seu repositório no GitHub.
-2. No repositório, acesse **Settings** > **Pages**.
-3. Em **Build and deployment**, selecione **Deploy from a branch**.
-4. Escolha a branch `main` (pasta `/root`) e clique em **Save**. Em poucos instantes o site estará no ar.
 
 ---
 
 ## 📍 Informações da Barbearia
 
+- **Site Oficial:** [alabamascortes.vercel.app](https://alabamascortes.vercel.app)
 - **Endereço:** Rua Silvio Candello, 644 - Jardim Morada do Sol, Indaiatuba - SP, 13348-342
 - **Instagram:** [@alabamascortes](https://instagram.com/alabamascortes)
-- **WhatsApp:** [(19) 99426-0316](https://api.whatsapp.com/send?phone=5519994260316)
+- **WhatsApp:** [(19) 99219-8625](https://api.whatsapp.com/send?phone=5519992198625)
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Andrei Souza** — [@andreisouzasp](https://github.com/andreisouzasp)

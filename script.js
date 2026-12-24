@@ -3,7 +3,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const WHATSAPP_BASE = 'https://api.whatsapp.com/send?phone=5519994260316';
+  const WHATSAPP_BASE = 'https://api.whatsapp.com/send?phone=5519992198625';
 
   // Atualiza ano atual no rodapé
   const yearEl = document.getElementById('current-year');
@@ -46,10 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const selected = [];
     let total = 0;
 
-    comboCheckboxes.forEach((cb) => {
-      if (cb.checked) {
-        selected.push(cb.dataset.name);
-        total += Number(cb.dataset.price || 0);
+    comboCheckboxes.forEach((checkbox) => {
+      if (checkbox.checked) {
+        selected.push(checkbox.dataset.name);
+        total += Number(checkbox.dataset.price || 0);
       }
     });
 
@@ -66,7 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  comboCheckboxes.forEach((cb) => cb.addEventListener('change', updateCombo));
+  comboCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener('change', updateCombo);
+  });
   updateCombo();
 
   // ==================== 3. GALERIA DE CORTES (assets/) ====================
@@ -80,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { src: 'assets/infantil-3.jpg', category: 'infantil', label: 'Infantil', alt: "Corte infantil estilo 3 - Alabama's Cortes" },
     { src: 'assets/adulto-5.jpg', category: 'adulto', label: 'Adulto', alt: "Corte masculino adulto estilo 5 - Alabama's Cortes" },
     { src: 'assets/infantil-4.jpg', category: 'infantil', label: 'Infantil', alt: "Corte infantil estilo 4 - Alabama's Cortes" },
-    { src: 'assets/adulto-6.jpg', category: 'adulto', label: 'Adulto', alt: "Corte masculino adulto estilo 6 - Alabama's Cortes" },
+    { src: 'assets/adulto-6.jpg', category: 'adulto', label: 'Adulto', alt: "Corte masculino adulto estilo 6 - Alabama's Cortes" }
   ];
 
   const galleryGrid = document.getElementById('gallery-grid');
@@ -95,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderGallery() {
     if (!galleryGrid) return;
+
     const items = getFilteredItems();
     galleryGrid.innerHTML = '';
 
@@ -172,14 +175,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateLightboxContent() {
     const items = getFilteredItems();
+    if (items.length === 0) return;
+
+    currentLightboxIndex = (currentLightboxIndex + items.length) % items.length;
     const current = items[currentLightboxIndex];
-    if (!current || !lightboxImg) return;
+
+    if (!lightboxImg) return;
 
     lightboxImg.src = current.src;
     lightboxImg.alt = current.alt;
+
     if (lightboxBadge) {
       lightboxBadge.textContent = `Corte ${current.label} • ${currentLightboxIndex + 1} de ${items.length}`;
     }
+
     if (lightboxCaption) {
       lightboxCaption.textContent = "Acabamento Alabama's Cortes — Indaiatuba, SP";
     }
@@ -201,6 +210,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function navigateLightbox(step) {
     const items = getFilteredItems();
+    if (items.length === 0) return;
+
     currentLightboxIndex = (currentLightboxIndex + step + items.length) % items.length;
     updateLightboxContent();
   }
@@ -209,20 +220,21 @@ document.addEventListener('DOMContentLoaded', () => {
   lightboxPrev?.addEventListener('click', () => navigateLightbox(-1));
   lightboxNext?.addEventListener('click', () => navigateLightbox(1));
 
-  lightboxModal?.addEventListener('click', (e) => {
-    if (e.target === lightboxModal) closeLightbox();
+  lightboxModal?.addEventListener('click', (event) => {
+    if (event.target === lightboxModal) closeLightbox();
   });
 
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', (event) => {
     if (!lightboxModal || lightboxModal.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navigateLightbox(-1);
-    if (e.key === 'ArrowRight') navigateLightbox(1);
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') navigateLightbox(-1);
+    if (event.key === 'ArrowRight') navigateLightbox(1);
   });
 
   // ==================== 5. ANIMAÇÃO SUAVE NO SCROLL ====================
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js-reveal-ready');
+
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -235,6 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
     );
 
-    document.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));
+    document.querySelectorAll('.reveal-item').forEach((element) => {
+      observer.observe(element);
+    });
   }
 });
