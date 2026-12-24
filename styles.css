@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Alabama's Cortes — Identidade Visual & Estilos Personalizados
+   Paleta: Preto Profundo (#0B0B0C / #141416), Branco/Off-white (#FFFFFF / #F8F7F4)
+   e Dourado Metálico (#D4AF37 / #C59B27)
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0B0B0C;
+  --bg-dark-elevated: #141416;
+  --bg-light: #FFFFFF;
+  --bg-offwhite: #F8F7F4;
+  --gold-primary: #D4AF37;
+  --gold-deep: #C59B27;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--bg-offwhite);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== LOGOTIPO (SELO CIRCULAR INTEGRADO) ==================== */
+.logo-badge {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+.logo-img {
+  transform: scale(1.06);
+  transform-origin: center;
+  display: block;
+}
+
+/* ==================== TIPOGRAFIA & BOTÕES DOURADOS ==================== */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 45%, #B88B1E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #E2C15A 0%, #D4AF37 50%, #C59B27 100%);
+  color: #0B0B0C;
+  box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -8px rgba(212, 175, 55, 0.65);
+  filter: brightness(1.05);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* ==================== BORDAS & CARDS ==================== */
+.gold-border-subtle {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.gold-border-card {
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.gold-border-card:hover {
+  transform: translateY(-4px);
+  border-color: #C59B27;
+  box-shadow: 0 18px 36px -14px rgba(11, 11, 12, 0.14);
+}
+
+/* ==================== FUNDO EDITORIAL DO HERO ==================== */
+.bg-barber-pattern {
+  background-color: #0B0B0C;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(197, 155, 39, 0.08) 0%, transparent 45%);
+}
+
+/* ==================== ANIMAÇÕES DE ENTRADA NO SCROLL ==================== */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-reveal-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.js-reveal-ready .reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== GALERIA & SELETOR DE COMBO ==================== */
+.gallery-card {
+  transition: opacity 0.35s ease,
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card.is-hidden {
+  display: none;
+}
+
+.combo-checkbox:checked + .combo-pill {
+  background-color: #0B0B0C;
+  color: #FFFFFF;
+  border-color: #D4AF37;
+  box-shadow: 0 8px 20px -6px rgba(11, 11, 12, 0.3);
+}
+
+.combo-checkbox:checked + .combo-pill .combo-check-icon {
+  background-color: #D4AF37;
+  border-color: #D4AF37;
+  color: #0B0B0C;
+}

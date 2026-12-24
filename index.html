@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alabama's Cortes | Barbearia em Indaiatuba - SP</title>
+  <meta name="description" content="Precisão na navalha, acabamento impecável e ambiente familiar para adultos e crianças no Jardim Morada do Sol, Indaiatuba - SP. Agende seu horário pelo WhatsApp." />
+  <meta name="theme-color" content="#0B0B0C" />
+  <link rel="icon" type="image/png" href="assets/logo.jpg" />
+
+  <!-- Tipografia Editorial: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            charcoal: '#141416',
+            ivory: '#F8F7F4',
+            gold: {
+              DEFAULT: '#D4AF37',
+              dark: '#C59B27',
+              light: '#E8CC6B',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ==================== 1. HEADER FIXO (GLASSMORPHISM) ==================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo à esquerda com selo circular branco integrado -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Alabama's Cortes - Página Inicial">
+        <div class="logo-badge w-12 h-12 rounded-full bg-white border-2 border-gold/75 overflow-hidden flex items-center justify-center shadow-md group-hover:border-gold transition-colors flex-shrink-0">
+          <img
+            src="assets/logo.jpg"
+            alt="Logotipo oficial da barbearia Alabama's Cortes"
+            class="logo-img w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden font-serif font-bold text-obsidian text-lg tracking-wider">AC</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white leading-none">
+            Alabama's <span class="text-gold">Cortes</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-neutral-400 mt-1">
+            Indaiatuba • SP
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-neutral-200" aria-label="Navegação Principal">
+        <a href="#servicos" class="hover:text-gold transition-colors py-1">Serviços</a>
+        <a href="#galeria" data-nav-filter="todos" class="hover:text-gold transition-colors py-1">Galeria</a>
+        <a href="#galeria" data-nav-filter="infantil" class="hover:text-gold transition-colors py-1">Infantil</a>
+        <a href="#localizacao" class="hover:text-gold transition-colors py-1">Localização</a>
+      </nav>
+
+      <!-- Ações Desktop (Instagram + CTA WhatsApp) -->
+      <div class="hidden md:flex items-center gap-4">
+        <a
+          href="https://instagram.com/alabamascortes"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-300 hover:text-gold transition-colors px-3 py-2 rounded-full border border-white/10 hover:border-gold/40"
+          aria-label="Instagram oficial @alabamascortes"
+        >
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>@alabamascortes</span>
+        </a>
+
+        <a
+          href="https://api.whatsapp.com/send?phone=5519992198625"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold tracking-wide"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Agendar no WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gold/30 text-gold hover:bg-gold/10 transition-colors focus:outline-none"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div
+      id="mobile-drawer"
+      class="hidden lg:hidden bg-charcoal/98 backdrop-blur-xl border-b border-gold/25 px-4 pt-4 pb-7 space-y-4"
+    >
+      <nav class="flex flex-col space-y-1 text-base font-medium text-neutral-100" aria-label="Menu Mobile">
+        <a href="#servicos" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-gold transition-colors">Serviços & Preços</a>
+        <a href="#galeria" data-nav-filter="todos" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-gold transition-colors">Galeria de Cortes</a>
+        <a href="#galeria" data-nav-filter="infantil" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-gold transition-colors">Cortes Infantis</a>
+        <a href="#localizacao" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-gold transition-colors">Localização & Contato</a>
+      </nav>
+
+      <div class="pt-3 border-t border-white/10 flex flex-col gap-3">
+        <a
+          href="https://instagram.com/alabamascortes"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-gold/30 text-neutral-200 hover:text-gold text-sm font-medium"
+        >
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Seguir @alabamascortes</span>
+        </a>
+        <a
+          href="https://api.whatsapp.com/send?phone=5519992198625"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-bold"
+        >
+          <span>Agendar no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32 bg-barber-pattern border-b border-gold/20 overflow-hidden">
+      <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-gold/10 to-transparent hidden lg:block"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Coluna de Texto -->
+          <div class="lg:col-span-7 text-center lg:text-left reveal-item">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal border border-gold/35 text-xs sm:text-sm text-gold font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              <span>Jardim Morada do Sol • Indaiatuba - SP</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-bold text-white leading-[1.08] tracking-tight">
+              Precisão na navalha, estilo atemporal e <span class="gold-gradient-text italic">cuidado em cada detalhe.</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Na <strong class="text-white font-semibold">Alabama's Cortes</strong>, unimos a tradição da barbearia clássica ao acabamento moderno. Um espaço acolhedor, pontual e preparado para atender homens e crianças com excelência.
+            </p>
+
+            <!-- Botões CTA -->
+            <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519992198625"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm sm:text-base font-bold tracking-wide"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+                <span>Agendar pelo WhatsApp</span>
+              </a>
+
+              <a
+                href="#servicos"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-semibold text-white bg-charcoal/90 border border-gold/40 hover:border-gold hover:bg-charcoal transition-all"
+              >
+                <span>Ver Tabela de Serviços</span>
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Indicadores rápidos -->
+            <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Adulto</p>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Degradê, social & navalha</p>
+              </div>
+              <div class="border-x border-white/10 px-3">
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">Infantil</p>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Paciência e conforto</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">R$ 40</p>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Corte completo</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Visual / Moldura Editorial com Selo do Logo -->
+          <div class="lg:col-span-5 reveal-item">
+            <div class="relative max-w-md mx-auto">
+              <div class="absolute -inset-3 rounded-3xl border border-gold/25 pointer-events-none"></div>
+
+              <div class="relative rounded-2xl overflow-hidden bg-charcoal border border-gold/45 shadow-2xl">
+                <div class="aspect-[4/5] w-full overflow-hidden bg-obsidian">
+                  <img
+                    src="assets/adulto-1.jpg"
+                    alt="Corte masculino com acabamento preciso realizado na Alabama's Cortes"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+
+                <!-- Selo sobreposto com a logo oficial integrada -->
+                <div class="p-5 bg-gradient-to-t from-obsidian via-obsidian/95 to-obsidian/85 border-t border-gold/30 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <div class="logo-badge w-13 h-13 w-[52px] h-[52px] rounded-full bg-white border-2 border-gold/80 overflow-hidden flex-shrink-0 flex items-center justify-center shadow">
+                      <img
+                        src="assets/logo.jpg"
+                        alt="Emblema Alabama's Cortes"
+                        class="logo-img w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <p class="font-serif text-lg font-bold text-white leading-tight">Alabama's Cortes</p>
+                      <p class="text-xs text-neutral-400">Rua Silvio Candello, 644</p>
+                    </div>
+                  </div>
+                  <a
+                    href="#galeria"
+                    class="text-xs font-semibold uppercase tracking-wider text-gold hover:text-gold-light underline underline-offset-4 whitespace-nowrap"
+                  >
+                    Ver Galeria
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVIÇOS & PREÇOS + MONTE SEU COMBO ==================== -->
+    <section id="servicos" class="py-20 sm:py-28 bg-ivory text-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto reveal-item">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-dark">Tabela Oficial</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold text-obsidian tracking-tight">
+            Serviços & Valores
+          </h2>
+          <p class="mt-4 text-neutral-600 text-sm sm:text-base leading-relaxed">
+            Transparência e precisão em cada atendimento. Escolha um serviço individual para agendar em um clique ou monte seu combo personalizado logo abaixo.
+          </p>
+        </div>
+
+        <!-- Grid com os 6 Serviços Oficiais -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Cabelo -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Principal</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Cabelo</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 40
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Corte social, degradê (fade), navalhado ou infantil com acabamento alinhado e finalização completa.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519992198625&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Cabelo%20(R%24%2040)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Cabelo</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Barba -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Navalha</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Barba</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 35
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Alinhamento, desenho e aparo preciso na navalha para valorizar os traços do rosto com conforto.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519992198625&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Barba%20(R%24%2035)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Barba</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Sobrancelha -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Simetria</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Sobrancelha</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 15
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Limpeza e alinhamento natural na navalha para um olhar limpo, discreto e bem definido.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519994260316&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Sobrancelha%20(R%24%2010)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Sobrancelha</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Pezinho -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Acabamento</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Pezinho</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 10
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Contorno e revitalização da nuca e laterais para manter o visual renovado entre um corte e outro.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519992198625&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Pezinho%20(R%24%2015)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Pezinho</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Bigode -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Detalhe</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Bigode</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 5
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Aparo e contorno simétrico com lâmina precisa para manter o estilo sempre impecável.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519994260316&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Bigode%20(R%24%205)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Bigode</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6: Pigmentação -->
+          <article class="gold-border-card bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-item">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-gold-dark">Definição</span>
+                  <h3 class="mt-1 font-serif text-2xl sm:text-3xl font-bold text-obsidian">Pigmentação</h3>
+                </div>
+                <span class="tabular-nums font-serif text-2xl sm:text-3xl font-bold text-obsidian bg-ivory px-3.5 py-1 rounded-xl border border-gold/40">
+                  R$ 20
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Realce natural dos contornos e preenchimento de falhas para destacar ainda mais o corte ou barba.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-neutral-100">
+              <a
+                href="https://api.whatsapp.com/send?phone=5519994260316&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Pigmenta%C3%A7%C3%A3o%20(R%24%2020)%20na%20Alabama's%20Cortes."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white hover:bg-gold hover:text-obsidian font-semibold text-sm transition-colors"
+              >
+                <span>Agendar Pigmentação</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ==================== SELETOR INTERATIVO: MONTE SEU COMBO ==================== -->
+        <div class="mt-14 bg-white rounded-3xl p-6 sm:p-10 border border-gold/50 shadow-xl reveal-item">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            
+            <div class="lg:col-span-8">
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="px-3 py-1 rounded-full bg-obsidian text-gold text-xs font-bold uppercase tracking-wider">
+                  Personalizado
+                </span>
+                <span class="text-xs text-neutral-500">Marque dois ou mais serviços</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian">
+                Monte seu Combo
+              </h3>
+              <p class="mt-1 text-sm text-neutral-600">
+                Selecione tudo o que você precisa hoje e envie o pedido somado diretamente para o nosso WhatsApp.
+              </p>
+
+              <div id="combo-options" class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Cabelo" data-price="40" checked />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Cabelo</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 40</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Barba" data-price="35" checked />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Barba</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 35</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Sobrancelha" data-price="10" />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Sobrancelha</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 10</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Pezinho" data-price="15" />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Pezinho</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 15</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Bigode" data-price="5" />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Bigode</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 5</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer select-none">
+                  <input type="checkbox" class="combo-checkbox sr-only" data-name="Pigmentação" data-price="20" />
+                  <div class="combo-pill flex items-center justify-between px-4 py-3.5 rounded-xl border border-neutral-200 bg-ivory transition-all">
+                    <span class="flex items-center gap-2.5 font-semibold text-sm">
+                      <span class="combo-check-icon w-5 h-5 rounded-md border border-neutral-400 flex items-center justify-center text-xs font-bold transition-colors">✓</span>
+                      <span>Pigmentação</span>
+                    </span>
+                    <span class="tabular-nums font-bold text-sm text-gold-dark">R$ 20</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Resumo e Botão WhatsApp do Combo -->
+            <div class="lg:col-span-4 bg-obsidian text-white rounded-2xl p-6 sm:p-7 border border-gold/40 flex flex-col justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Resumo do Combo</p>
+                <p id="combo-summary-text" class="mt-2 text-sm text-neutral-300 min-h-[40px]">
+                  Cabelo + Barba
+                </p>
+
+                <div class="mt-5 pt-5 border-t border-white/10 flex items-baseline justify-between">
+                  <span class="text-sm text-neutral-400">Valor Total</span>
+                  <span id="combo-total-price" class="tabular-nums font-serif text-4xl font-bold text-gold">
+                    R$ 75
+                  </span>
+                </div>
+              </div>
+
+              <a
+                id="combo-whatsapp-btn"
+                href="https://api.whatsapp.com/send?phone=5519992198625&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20meu%20combo%20na%20Alabama's%20Cortes%3A%20Cabelo%20%2B%20Barba%20(Total%3A%20R%24%2075)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 btn-gold w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-bold text-center"
+              >
+                <span>Agendar Combo no WhatsApp</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. GALERIA DE CORTES COM FILTROS & LIGHTBOX ==================== -->
+    <section id="galeria" class="py-20 sm:py-28 bg-white text-obsidian border-t border-neutral-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-item">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-dark">Portfólio Real</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold text-obsidian tracking-tight">
+              Galeria de Cortes
+            </h2>
+            <p class="mt-3 text-neutral-600 text-sm sm:text-base max-w-xl">
+              Confira de perto o padrão de acabamento dos nossos cortes adultos e infantis. Toque em qualquer foto para ampliar.
+            </p>
+          </div>
+
+          <!-- Abas de Filtro -->
+          <div
+            role="tablist"
+            aria-label="Filtrar galeria de cortes"
+            class="inline-flex p-1.5 rounded-full bg-ivory border border-gold/35 self-start md:self-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-filter="todos"
+              class="filter-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-obsidian text-gold shadow-sm"
+            >
+              Todos (10)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="adulto"
+              class="filter-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-700 hover:text-obsidian transition-all"
+            >
+              Adulto (6)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="infantil"
+              class="filter-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-700 hover:text-obsidian transition-all"
+            >
+              Infantil (4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Responsivo de Fotos (populado via script.js) -->
+        <div id="gallery-grid" class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. DIFERENCIAIS DA CASA (FAIXA ESCURA) ==================== -->
+    <section class="py-20 sm:py-24 bg-obsidian text-white border-y border-gold/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto reveal-item">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Padrão Alabama's</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+            Por que escolher a nossa cadeira
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="bg-charcoal rounded-2xl p-6 sm:p-7 gold-border-subtle reveal-item">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Higiene & Esterilização</h3>
+            <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+              Materiais rigorosamente higienizados, lâminas descartáveis a cada cliente e bancada sempre impecável.
+            </p>
+          </div>
+
+          <div class="bg-charcoal rounded-2xl p-6 sm:p-7 gold-border-subtle reveal-item">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Precisão na Navalha</h3>
+            <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+              Degradês limpos, pezinho alinhado e contorno de barba feito com técnica e atenção milimétrica.
+            </p>
+          </div>
+
+          <div class="bg-charcoal rounded-2xl p-6 sm:p-7 gold-border-subtle reveal-item">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Ambiente Familiar</h3>
+            <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+              Espaço respeitoso e acolhedor para pais, filhos e clientes de todas as idades se sentirem em casa.
+            </p>
+          </div>
+
+          <div class="bg-charcoal rounded-2xl p-6 sm:p-7 gold-border-subtle reveal-item">
+            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Pontualidade</h3>
+            <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+              Agendamento ágil pelo WhatsApp para você organizar o seu dia sem longas esperas desnecessárias.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. LOCALIZAÇÃO & CONTATO ==================== -->
+    <section id="localizacao" class="py-20 sm:py-28 bg-ivory text-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-gold/45 shadow-xl overflow-hidden reveal-item">
+          <div class="grid lg:grid-cols-12">
+            
+            <!-- Informações de Endereço e Rotas -->
+            <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-dark">Onde Estamos</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold text-obsidian">
+                  Venha nos visitar em Indaiatuba
+                </h2>
+                <p class="mt-4 text-neutral-600 text-sm sm:text-base leading-relaxed">
+                  Fácil acesso no Jardim Morada do Sol. Clique abaixo para traçar sua rota diretamente no aplicativo de mapas de sua preferência ou garanta seu horário pelo WhatsApp.
+                </p>
+
+                <!-- Bloco de Endereço Oficial -->
+                <div class="mt-8 p-5 rounded-2xl bg-ivory border border-gold/35 flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-obsidian text-gold flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gold-dark">Endereço Oficial</p>
+                    <address class="not-italic mt-1 text-base sm:text-lg font-semibold text-obsidian leading-snug">
+                      Rua Silvio Candello, 644 - Jardim Morada do Sol, Indaiatuba - SP, 13348-342
+                    </address>
+                  </div>
+                </div>
+
+                <!-- Botões Google Maps, Waze & Instagram -->
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Rua+Silvio+Candello%2C+644+-+Jardim+Morada+do+Sol%2C+Indaiatuba+-+SP%2C+13348-342"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidian text-white hover:bg-charcoal text-sm font-semibold transition-colors"
+                  >
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                    <span>Abrir no Google Maps</span>
+                  </a>
+
+                  <a
+                    href="https://waze.com/ul?q=Rua%20Silvio%20Candello%2C%20644%20-%20Jardim%20Morada%20do%20Sol%2C%20Indaiatuba%20-%20SP%2C%2013348-342&navigate=yes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ivory border border-gold/45 text-obsidian hover:border-gold text-sm font-semibold transition-colors"
+                  >
+                    <span>Abrir no Waze</span>
+                  </a>
+
+                  <a
+                    href="https://instagram.com/alabamascortes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ivory border border-neutral-200 text-neutral-700 hover:text-obsidian hover:border-gold/45 text-sm font-semibold transition-colors"
+                  >
+                    <span>@alabamascortes</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cartão CTA Final Preto & Dourado com Logo Circular Branco -->
+            <div class="lg:col-span-5 bg-obsidian text-white p-8 sm:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gold/30">
+              <div>
+                <div class="logo-badge w-20 h-20 rounded-full bg-white border-2 border-gold/85 overflow-hidden flex items-center justify-center mb-6 shadow-lg">
+                  <img
+                    src="assets/logo.jpg"
+                    alt="Alabama's Cortes"
+                    class="logo-img w-full h-full object-contain"
+                  />
+                </div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Atendimento Rápido</span>
+                <h3 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                  Pronto para renovar o visual?
+                </h3>
+                <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
+                  Chame agora no WhatsApp para consultar horários disponíveis hoje para você ou seu filho.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-white/10">
+                <a
+                  href="https://api.whatsapp.com/send?phone=5519992198625"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-gold w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl text-sm sm:text-base font-bold"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                  </svg>
+                  <span>Agendar pelo WhatsApp</span>
+                </a>
+                <p class="mt-3 text-center text-xs text-neutral-400 tabular-nums">
+                  WhatsApp: (19) 99219-8625
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-obsidian text-neutral-300 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        
+        <!-- Marca & Resumo -->
+        <div class="lg:col-span-4">
+          <a href="#inicio" class="inline-flex items-center gap-3.5">
+            <div class="logo-badge w-14 h-14 rounded-full bg-white border-2 border-gold/80 overflow-hidden flex items-center justify-center shadow flex-shrink-0">
+              <img
+                src="assets/logo.jpg"
+                alt="Logotipo Alabama's Cortes"
+                class="logo-img w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-bold text-white block leading-none">
+                Alabama's <span class="text-gold">Cortes</span>
+              </span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mt-1 block">
+                Barbearia • Indaiatuba - SP
+              </span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-neutral-400 leading-relaxed max-w-sm">
+            Cortes masculinos e infantis com acabamento impecável na navalha, ambiente acolhedor e atendimento pontual no Jardim Morada do Sol.
+          </p>
+        </div>
+
+        <!-- Lista Oficial de Serviços -->
+        <div class="lg:col-span-4">
+          <h3 class="font-serif text-xl font-bold text-white">Serviços</h3>
+          <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Cabelo</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 40</span>
+            </li>
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Barba</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 35</span>
+            </li>
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Sobrancelha</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 15</span>
+            </li>
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Pezinho</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 10</span>
+            </li>
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Bigode</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 5</span>
+            </li>
+            <li class="flex justify-between border-b border-white/5 pb-1.5">
+              <span>Pigmentação</span>
+              <span class="tabular-nums text-gold font-semibold">R$ 20</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Endereço, Instagram & CTA -->
+        <div class="lg:col-span-4">
+          <h3 class="font-serif text-xl font-bold text-white">Contato & Endereço</h3>
+          <p class="mt-4 text-sm text-neutral-400 leading-relaxed">
+            Rua Silvio Candello, 644 - Jardim Morada do Sol, Indaiatuba - SP, 13348-342
+          </p>
+          <div class="mt-4">
+            <a
+              href="https://instagram.com/alabamascortes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-light font-medium"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>@alabamascortes</span>
+            </a>
+          </div>
+          <div class="mt-6">
+            <a
+              href="https://api.whatsapp.com/send?phone=5519992198625"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold"
+            >
+              <span>Agendar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© <span id="current-year"></span> Alabama's Cortes. Todos os direitos reservados.</p>
+        <p>Jardim Morada do Sol • Indaiatuba - SP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX / MODAL DA GALERIA ==================== -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-[60] hidden bg-obsidian/95 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-charcoal border border-gold/40 text-white hover:text-gold flex items-center justify-center transition-colors"
+      aria-label="Fechar visualização"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button
+      id="lightbox-prev"
+      type="button"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-charcoal/90 border border-gold/40 text-white hover:text-gold flex items-center justify-center transition-colors"
+      aria-label="Foto anterior"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <div class="max-w-lg w-full flex flex-col items-center">
+      <div class="w-full aspect-[4/5] max-h-[75vh] rounded-2xl overflow-hidden bg-charcoal border border-gold/50 shadow-2xl">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="w-full h-full object-cover object-top"
+        />
+      </div>
+      <div class="mt-4 w-full flex items-center justify-between gap-4 px-1">
+        <div>
+          <span id="lightbox-badge" class="text-[11px] font-bold uppercase tracking-widest text-gold"></span>
+          <p id="lightbox-caption" class="text-sm sm:text-base font-medium text-white"></p>
+        </div>
+        <a
+          href="https://api.whatsapp.com/send?phone=5519992198625&text=Ol%C3%A1!%20Vi%20um%20corte%20na%20galeria%20da%20Alabama's%20Cortes%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap"
+        >
+          Quero este estilo
+        </a>
+      </div>
+    </div>
+
+    <button
+      id="lightbox-next"
+      type="button"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-charcoal/90 border border-gold/40 text-white hover:text-gold flex items-center justify-center transition-colors"
+      aria-label="Próxima foto"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scripts externos -->
+  <script src="script.js"></script>
+</body>
+</html>
